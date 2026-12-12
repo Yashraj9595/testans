@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML Key Saver</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .hint {
+      margin: 0 0 12px;
+      color: #4b5563;
+      line-height: 1.4;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e5e7eb;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #captureBtn {
+      background: #2563eb;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    #captureBtn:hover {
+      background: #1d4ed8;
+    }
+    #copyIdBtn {
+      background: #e5e7eb;
+      color: #111827;
+      margin-top: 6px;
+    }
+    #copyIdBtn:hover {
+      background: #d1d5db;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: #111827;
+    }
+    .ok {
+      color: #15803d;
+    }
+    .err {
+      color: #b91c1c;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toggle-title {
+      font-weight: 600;
+      color: #111827;
+    }
+    .toggle-sub {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #d1d5db;
+      transition: 0.2s;
+      border-radius: 22px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+    .switch input:checked + .slider {
+      background-color: #2563eb;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+    select,
+    textarea,
+    input[type="url"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      margin-top: 4px;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #ffffff;
+      color: #111827;
+      box-sizing: border-box;
+    }
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h1>HTML Key Saver</h1>
+  <p class="hint"><kbd>Z</kbd>+<kbd>S</kbd> save · <kbd>Z</kbd>+<kbd>V</kbd> server answer · <kbd>Z</kbd>+<kbd>A</kbd> AI solve · <kbd>Z</kbd>+<kbd>M</kbd> toggle AI · <kbd>Z</kbd>+<kbd>P</kbd> popup</p>
+
+  <button id="captureBtn">Capture Current Page Now</button>
+
+  <div class="card">
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-title">AI Mode (DeepSeek Direct)</div>
+        <div class="toggle-sub">Enable <kbd>Z</kbd>+<kbd>A</kbd> to solve via DeepSeek</div>
+      </div>
+      <label class="switch" title="Switch AI Mode ON/OFF (or press Z+M)">
+        <input type="checkbox" id="aiModeToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <input
+      type="password"
+      id="deepseekApiKey"
+      placeholder="DeepSeek API Key (sk-...)"
+      style="margin-top: 8px;"
+    />
+    <div style="display: flex; gap: 6px; margin-top: 6px;">
+      <select id="deepseekModel">
+        <option value="deepseek-chat">deepseek-chat</option>
+        <option value="deepseek-reasoner">deepseek-reasoner</option>
+      </select>
+      <select id="aiQuestionType">
+        <option value="auto">Auto (MCQ + Code)</option>
+        <option value="mcq">MCQ Only</option>
+        <option value="coding">Coding Only</option>
+      </select>
+    </div>
+    <textarea id="aiSystemPrompt" placeholder="System prompt..." style="margin-top: 6px;"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="label">Capture Mode</div>
+    <select id="captureMode">
+      <option value="smart-text">Smart Text (Main &amp; Questions)</option>
+      <option value="clean-html">Clean HTML (Main Tags Only)</option>
+      <option value="full-html">Full Raw HTML</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-title">Save to MongoDB Server</div>
+        <div class="toggle-sub">POST captures to Next.js API</div>
+      </div>
+      <label class="switch" title="Toggle sending captures to Next.js / MongoDB server">
+        <input type="checkbox" id="serverToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <input
+      type="url"
+      id="serverUrl"
+      placeholder="http://localhost:3000/api/captures"
+    />
+
+    <div id="loggedOutBox" style="margin-top: 8px;">
+      <input type="email" id="loginEmail" placeholder="Account email" />
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        style="margin-top: 6px;"
+      />
+      <button
+        id="loginBtn"
+        style="margin-top: 6px; background: #1d4ed8; color: #ffffff;"
+      >
+        Sign In to Account
+      </button>
+      <div id="loginError" class="mono err" style="margin-top: 4px;"></div>
+    </div>
+
+    <div id="loggedInBox" style="display: none; margin-top: 8px;">
+      <div id="accountText" class="mono ok"></div>
+      <button
+        id="logoutBtn"
+        style="margin-top: 6px; background: #e5e7eb; color: #111827;"
+      >
+        Sign Out
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-title">Icon Click Popup</div>
+        <div class="toggle-sub">When off, use <kbd>Z</kbd> + <kbd>P</kbd> to open</div>
+      </div>
+      <label class="switch" title="Toggle popup when clicking extension icon">
+        <input type="checkbox" id="popupToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Last Status</div>
+    <div id="statusText" class="mono">No captures yet.</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Extension ID (for setup)</div>
+    <div id="extId" class="mono"></div>
+    <button id="copyIdBtn">Copy Extension ID</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

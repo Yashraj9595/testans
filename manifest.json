@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "HTML Key Saver (A+S)",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArtHlGoqbgbnmYDhHZjI9uXVgjA1YIW3EBXKypdwuFqpWN7EYWUcQbyigOzVdJeHKewI7CAAsdP+RkVLJqKauuBKpN85IvlBoEwsQkoJSWrmw/4Po5+KI4RHHv6vdb8QNfewadbMS7qUYTF8o10q6UUdH+K/qLx0HUeVDt3y9Pe12WKtjT1tQmN+MWauxCp1/5mOAGV6a2NTtik6EPOYwp46209RHUg+qAht7hOjxTpAzVZHnr3T6aj+CrYHIecu1TZd9csUx0599HzCc4wAY4vuejYIBlkN9JfUSImkKLb8WF3sPQpx7QQHkmHnhq6A4WgtQ/XtHPuxR9CElPJgl7wIDAQAB",
+  "description": "Press A + S together on any webpage to copy its full HTML in the background and save it as a .txt file in the extension folder.",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HTML Key Saver (Press A+S)"
+  }
+}
